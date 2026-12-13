@@ -41,7 +41,9 @@ fn rpm_to_rgb(ratio: f32, blink_on: bool) -> (u8, u8, u8) {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut controller = DualSense::run()?;
+    println!("DualSense controller connected.");
     let socket = UdpSocket::bind("127.0.0.1:5300")?;
+    println!("Listening for telemetry on {:?}", socket.local_addr()?);
     socket.set_read_timeout(Some(Duration::from_millis(250)))?;
 
     let mut buf = [0u8; 512];
