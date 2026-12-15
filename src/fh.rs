@@ -115,18 +115,18 @@ fn rpm_to_rgb(ratio: f32, blink_on: bool) -> (u8, u8, u8) {
         (255, (255.0 * (1.0 - t.clamp(0.0, 1.0))) as u8, 0)
     }
 }
-
+// 0 = ON, x = OFF
 fn gear_to_mask(gear: u8) -> Option<u8> {
     match gear {
-        0 => Some(0x00),      // Reverse: outer 2 LEDs
-        1 => Some(0x04),      // Gear 1: 1 LED
-        2 => Some(0x0A),      // Gear 2: 2 LEDs
-        3 => Some(0x15),      // Gear 3: 3 LEDs
-        4 => Some(0x1B),      // Gear 4: 4 LEDs
-        5 => Some(0x10),      // Gear 5: 5 LEDs
-        6 => Some(0x10),      // Gear 6: 4 right LEDs
-        7 => Some(0x10),      // Gear 7: 3 right LEDs
-        8..=10 => Some(0x10), // Gears 8-10
+        0 => Some(0x00),                // xxxxxxx
+        1 => Some(0x04),                // xxxOxxx
+        2 => Some(0x0A),                // xxOxOxx
+        3 => Some(0x15),                // xOxOxOx
+        4 => Some(0x1B),                // OxOxOxO
+        5 => Some(0x10),                // xOxxxOx
+        6 => Some(0x10 | 0x0A),         // x00x00x
+        7 => Some(0x10 | 0x0A | 0x04),  // x00000x
+        8..=10 => Some(0x1B | 0x15),    // 0000000
         11 => None,              // Neutral / mid-shift clutch: keep previous gear
         _ => Some(0),
     }
