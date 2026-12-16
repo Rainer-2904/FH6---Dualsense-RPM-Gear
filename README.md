@@ -21,7 +21,13 @@ Build and update binary file:
 cargo install --path [path] --force
 ```
 
-## Usage
+## Usage  
+If you are planning to connect via BLUETOOTH, run:
+```bash
+chmod +x dualsense_udev.sh  
+./dualsense_udev.sh
+```
+  
 *Open the game, go to **SETTINGS > HUD AND GAMEPLAY**, turn on **Data Out** and set **Data Out IP Address** to **127.0.0.1:5300**  
 *Connect the controller via either USB or BLUETOOTH
 
